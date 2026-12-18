@@ -1,0 +1,223 @@
+{
+  "download_rows": 51511,
+  "consolidated_rows": 51485,
+  "source_csv_sha256": "ed56f1b3d65049abef22ad88aa6892d37cbdde3ed5d78be57440e12b41a4ddbc",
+  "decision": "Shadow file review only, no inspection scheduling or skipped visits",
+  "target_lift": 0.1,
+  "validation_2024": {
+    "baseline_failures": 529,
+    "challenger_failures": 547,
+    "relative_lift": 0.034026465028355386,
+    "month_bootstrap_95": [
+      -0.02283388773933314,
+      0.08541761363636362
+    ],
+    "review_budget": 1711,
+    "monthly": [
+      {
+        "month": "2024-01",
+        "eligible": 680,
+        "budget": 136,
+        "failures": 188,
+        "baseline": 47,
+        "challenger": 45
+      },
+      {
+        "month": "2024-02",
+        "eligible": 580,
+        "budget": 116,
+        "failures": 166,
+        "baseline": 41,
+        "challenger": 47
+      },
+      {
+        "month": "2024-03",
+        "eligible": 662,
+        "budget": 132,
+        "failures": 170,
+        "baseline": 41,
+        "challenger": 45
+      },
+      {
+        "month": "2024-04",
+        "eligible": 880,
+        "budget": 176,
+        "failures": 213,
+        "baseline": 62,
+        "challenger": 63
+      },
+      {
+        "month": "2024-05",
+        "eligible": 833,
+        "budget": 166,
+        "failures": 189,
+        "baseline": 57,
+        "challenger": 61
+      },
+      {
+        "month": "2024-06",
+        "eligible": 517,
+        "budget": 103,
+        "failures": 126,
+        "baseline": 33,
+        "challenger": 30
+      },
+      {
+        "month": "2024-07",
+        "eligible": 710,
+        "budget": 142,
+        "failures": 158,
+        "baseline": 46,
+        "challenger": 39
+      },
+      {
+        "month": "2024-08",
+        "eligible": 650,
+        "budget": 130,
+        "failures": 150,
+        "baseline": 40,
+        "challenger": 40
+      },
+      {
+        "month": "2024-09",
+        "eligible": 795,
+        "budget": 159,
+        "failures": 170,
+        "baseline": 48,
+        "challenger": 56
+      },
+      {
+        "month": "2024-10",
+        "eligible": 916,
+        "budget": 183,
+        "failures": 204,
+        "baseline": 49,
+        "challenger": 56
+      },
+      {
+        "month": "2024-11",
+        "eligible": 613,
+        "budget": 122,
+        "failures": 127,
+        "baseline": 30,
+        "challenger": 32
+      },
+      {
+        "month": "2024-12",
+        "eligible": 732,
+        "budget": 146,
+        "failures": 130,
+        "baseline": 35,
+        "challenger": 33
+      }
+    ]
+  },
+  "holdout_2025": {
+    "baseline_failures": 522,
+    "challenger_failures": 534,
+    "relative_lift": 0.022988505747126436,
+    "month_bootstrap_95": [
+      -0.016461753850070003,
+      0.06262501715036715
+    ],
+    "review_budget": 1664,
+    "monthly": [
+      {
+        "month": "2025-01",
+        "eligible": 812,
+        "budget": 162,
+        "failures": 186,
+        "baseline": 56,
+        "challenger": 57
+      },
+      {
+        "month": "2025-02",
+        "eligible": 723,
+        "budget": 144,
+        "failures": 170,
+        "baseline": 47,
+        "challenger": 46
+      },
+      {
+        "month": "2025-03",
+        "eligible": 941,
+        "budget": 188,
+        "failures": 196,
+        "baseline": 56,
+        "challenger": 62
+      },
+      {
+        "month": "2025-04",
+        "eligible": 890,
+        "budget": 178,
+        "failures": 185,
+        "baseline": 62,
+        "challenger": 62
+      },
+      {
+        "month": "2025-05",
+        "eligible": 790,
+        "budget": 158,
+        "failures": 195,
+        "baseline": 52,
+        "challenger": 53
+      },
+      {
+        "month": "2025-06",
+        "eligible": 632,
+        "budget": 126,
+        "failures": 146,
+        "baseline": 43,
+        "challenger": 40
+      },
+      {
+        "month": "2025-07",
+        "eligible": 650,
+        "budget": 130,
+        "failures": 149,
+        "baseline": 38,
+        "challenger": 34
+      },
+      {
+        "month": "2025-08",
+        "eligible": 549,
+        "budget": 109,
+        "failures": 141,
+        "baseline": 33,
+        "challenger": 35
+      },
+      {
+        "month": "2025-09",
+        "eligible": 576,
+        "budget": 115,
+        "failures": 130,
+        "baseline": 39,
+        "challenger": 43
+      },
+      {
+        "month": "2025-10",
+        "eligible": 619,
+        "budget": 123,
+        "failures": 144,
+        "baseline": 34,
+        "challenger": 32
+      },
+      {
+        "month": "2025-11",
+        "eligible": 590,
+        "budget": 118,
+        "failures": 126,
+        "baseline": 32,
+        "challenger": 36
+      },
+      {
+        "month": "2025-12",
+        "eligible": 569,
+        "budget": 113,
+        "failures": 113,
+        "baseline": 30,
+        "challenger": 34
+      }
+    ]
+  }
+}
