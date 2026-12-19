@@ -9,6 +9,8 @@
 
 See [aggregate results](results.json), including all 12 months in each split. The 2025 challenger led in 7 months, tied in 1 and trailed in 4.
 
+**What does a review slot buy?** Per 100 slots in the 2025 holdout, uniform random review would find **22.55 failures in expectation**, versus **31.37 observed** for risk/history and **32.09 observed** for the challenger. The random reference is a post hoc check, not the promotion benchmark. It uses each month's review slots multiplied by its recorded failure rate, summed across months and divided by 1,664 slots, then scaled to 100.
+
 ## Decision and data
 
 A program analyst can use the replay to decide whether a more complex model merits prospective evaluation for *file review*. It does not select inspection visits, delay mandatory visits, or identify individual businesses.
