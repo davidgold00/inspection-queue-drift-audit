@@ -36,6 +36,16 @@ OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python audit.py > reproduced-results.js
 
 ## Review assistant (optional)
 
+**Try the evidence check without downloading data or installing a model.** From a fresh clone, Python 3.12 and the saved aggregate results are enough.
+
+```sh
+python evidence.py results.json
+printf '%s\n' '{"citations":["scope","outcomes","target","privacy","holdout.review_budget","holdout.baseline_failures","holdout.challenger_failures","holdout.relative_lift","holdout.month_bootstrap_95"]}' > /tmp/inspection-reply.json
+python evidence.py results.json --verify /tmp/inspection-reply.json
+```
+
+The first command emits the available evidence and instructions. The second writes a hand-specified, valid example response (not a live model result). The third resolves its IDs back to the saved facts: 522 versus 534 recorded failures in 1,664 review slots, a 2.30% increase with an interval spanning zero. An unknown ID or missing required citation raises an error. The analyst still decides whether the evidence justifies further testing.
+
 `python evidence.py results.json` builds a facts-only prompt for an offline model. The model selects supporting evidence IDs, not a ranking or a decision. `python evidence.py results.json --verify reply.json` rejects unsupported IDs, missing required support, duplicates, and free-form prose; the tool renders only the exact trusted facts. A reviewer interprets them and owns sign-off. This is a workflow prototype, not a measured AI benefit.
 
 To test value, prepare independent aggregate replay cases with an adjudicated readiness decision and source ID checklist, including missed targets and incomplete evidence. Give reviewers the same numbers and checklist; compare manual review against local-model-selected and verified evidence, with counterbalanced assignment and distinct reviewers on the same case. Record elapsed time, readiness accuracy and citation correctness; require at least **20% faster median review** without lower decision or citation accuracy before adopting. The human comparison has not been run.
