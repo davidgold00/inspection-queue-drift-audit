@@ -11,6 +11,10 @@ See [aggregate results](results.json), including all 12 months in each split. Th
 
 **What does a review slot buy?** Per 100 slots in the 2025 holdout, uniform random review would find **22.55 failures in expectation**, versus **31.37 observed** for risk/history and **32.09 observed** for the challenger. The random reference is a post hoc check, not the promotion benchmark. It uses each month's review slots multiplied by its recorded failure rate, summed across months and divided by 1,664 slots, then scaled to 100.
 
+## Research extension: drift-triggered retraining
+
+A separate [2026 shadow replay](https://github.com/davidgold00/inspection-queue-drift-audit/blob/dc8ac67b38dbb37e3e2d19814fff93bdefec911c/DRIFT_REPLAY.md) compared fixed, monthly and drift-triggered retraining using month-start history and a 30-day reporting-lag proxy. At 1,180 equal review slots, fixed flagged **371** recorded failures, monthly refit **364**, and adaptive **365** (−1.62% versus fixed; month-bootstrap interval −6.84% to +2.17%). Adaptive refit twice versus 11 monthly updates, but missed the +10% target. Keep the fixed method under this replay's stricter feature availability. No actual inspection schedule or production result changed. [Draft PR](https://github.com/davidgold00/inspection-queue-drift-audit/pull/1)
+
 ## Decision and data
 
 A program analyst can use the replay to decide whether a more complex model merits prospective evaluation for *file review*. It does not select inspection visits, delay mandatory visits, or identify individual businesses.
