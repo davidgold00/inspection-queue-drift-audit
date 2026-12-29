@@ -11,23 +11,24 @@ GUARDS = {
 }
 FIELDS = ("baseline_failures","challenger_failures","relative_lift","month_bootstrap_95","review_budget")
 
+REQUIRED = frozenset(GUARDS) | {f"holdout.{k}" for k in FIELDS}
+
 def packet(report):
     test=report["holdout_2025"]
     return {**GUARDS, **{f"holdout.{k}":test[k] for k in FIELDS}}
 
 def prompt(facts):
     return {"task":"Find evidence for a manual audit, not a scheduling decision.",
-            "instructions":"Return JSON {\"citations\": [ID,...]}. Cite at least target, scope, baseline_failures, challenger_failures and relative_lift. No prose or new facts.",
+            "instructions":"Return JSON {\"citations\": [ID,...]}. Include every supplied evidence ID exactly once, including the uncertainty interval, review budget, and interpretation limits. No prose or new facts.",
             "evidence":facts}
 
 def verify(output, facts):
     if not isinstance(output,dict) or set(output)!={"citations"}:
         raise ValueError("Output must contain only citations")
     ids=output["citations"]
-    required={"target","scope","holdout.baseline_failures","holdout.challenger_failures","holdout.relative_lift"}
     if not isinstance(ids,list) or any(not isinstance(i,str) or i not in facts for i in ids):
         raise ValueError("Unknown citation")
-    if len(ids)!=len(set(ids)) or not required <= set(ids):
+    if len(ids)!=len(set(ids)) or not REQUIRED <= set(ids):
         raise ValueError("Missing required or duplicate citation")
     return {i:facts[i] for i in ids}
 

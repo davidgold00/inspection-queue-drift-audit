@@ -1,7 +1,9 @@
 import unittest
 import pandas as pd
 from audit import features, summarize
-from evidence import verify
+from evidence import verify, packet, REQUIRED
+import json
+from pathlib import Path
 
 class AuditTests(unittest.TestCase):
     def test_history_is_past_only_and_duplicates_do_not_add_history(self):
@@ -23,6 +25,18 @@ class AuditTests(unittest.TestCase):
         for response in ({"citations":["not-real"]},{"citations":[],"note":"unsafe"}):
             with self.assertRaises(ValueError):
                 verify(response, {"scope":"audit only"})
+
+    def test_complete_evidence_packet_required(self):
+        facts=packet(json.loads((Path(__file__).parent/"results.json").read_text()))
+        self.assertEqual(set(facts), REQUIRED)
+        ids=sorted(facts)
+        self.assertEqual(verify({"citations":ids},facts),facts)
+        for omitted in ids:
+            with self.subTest(omitted=omitted):
+                with self.assertRaises(ValueError):
+                    verify({"citations":[i for i in ids if i!=omitted]},facts)
+        with self.assertRaises(ValueError):
+            verify({"citations":ids+[ids[0]]},facts)
 
 if __name__=="__main__":
     unittest.main()
